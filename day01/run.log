@@ -1,0 +1,7 @@
+records in source: 1000
+examples kept: 1000
+train: 900 val: 100
+mean user characters: 1466.5
+label counts: {"maybe": 110, "no": 338, "yes": 552}
+first line of train.jsonl (first 200 chars):
+{"messages": [{"role": "system", "content": "You answer biomedical questions from the given abstracts. Use only the abstracts. Answer with one word first: yes, no or maybe. Then give one sentence that
