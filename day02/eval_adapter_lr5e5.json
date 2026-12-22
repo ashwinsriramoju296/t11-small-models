@@ -1,0 +1,25 @@
+{
+ "base": {
+  "n": 100,
+  "accuracy": 0.46,
+  "recall": {"yes": 0.464, "no": 0.667, "maybe": 0.0},
+  "confusion": {"yes": {"no": 30, "yes": 26}, "maybe": {"no": 11, "yes": 3}, "no": {"no": 20, "yes": 10}},
+  "seconds": 32.3,
+  "pred_counts": {"yes": 39, "no": 61, "maybe": 0}
+ },
+ "tuned": {
+  "n": 100,
+  "accuracy": 0.5,
+  "recall": {"yes": 0.75, "no": 0.267, "maybe": 0.0},
+  "confusion": {"yes": {"yes": 42, "no": 14}, "maybe": {"no": 6, "yes": 8}, "no": {"yes": 22, "no": 8}},
+  "seconds": 36.6,
+  "pred_counts": {"yes": 72, "no": 28, "maybe": 0}
+ },
+ "majority_baseline_accuracy": 0.56,
+ "samples": [
+  {"gold": "yes", "logits": {"yes": 23.594, "no": 23.42, "maybe": 14.795}, "question_tail": " positive predictive value of 0.5 and a negative predictive value of 0.80. Question: Is there a connection between sublingual varices and hypertension? Answer:"},
+  {"gold": "yes", "logits": {"yes": 23.727, "no": 24.172, "maybe": 15.683}, "question_tail": "erence between the groups. Question: Is the ability to perform transurethral resection of the prostate influenced by the surgeon's previous experience? Answer:"},
+  {"gold": "maybe", "logits": {"yes": 22.173, "no": 22.301, "maybe": 13.87}, "question_tail": " 6 (33% vs. 1%, respectively). Question: Antral follicle assessment as a tool for predicting outcome in IVF--is it a better predictor than age and FSH? Answer:"}
+ ],
+ "notes": "label-token scoring, 100 val rows, fp32 CPU, LoRA r=16 on all linear layers, max_len 192, lr 5e-5, 120 steps"
+}
