@@ -1,0 +1,82 @@
+Track 11 Day 2 run log - 2026-12-22, cloud CPU host, 2 vCPU, 7 GB RAM, no GPU
+Host packages: torch 2.16.0+cpu, transformers 5.27.1, peft 0.22.0, python 3.11.2
+Base model: HuggingFaceTB/SmolLM2-135M-Instruct (235 MB on disk, Apache-2.0)
+
+$ python3 t11/day02/bench.py
+len 64 sec 0.93
+len 128 sec 0.77
+len 256 sec 1.44
+
+$ python3 t11/day02/train_lora.py --mode smoke
+label 'yes' -> token id 9805 (1 token)
+label 'no' -> token id 787 (1 token)
+label 'maybe' -> token id 5196 (1 token)
+trainable params: 4,884,480 || all params: 139,399,488 || trainable%: 3.5039
+step 0 loss 25.1645 elapsed 1s
+chunk done: 3 steps in 3.8s, first loss 25.1645, last loss 8.0658
+
+RUN A  max_len 192, lr 1e-3, 480 steps in 3 chunks
+$ python3 train_lora.py --mode train --start 0 --end 120
+step 70 loss 0.0605 elapsed 63s
+step 80 loss 4.0763 elapsed 72s
+step 90 loss 6.4979 elapsed 81s
+step 100 loss 0.8065 elapsed 89s
+step 110 loss 2.0060 elapsed 99s
+chunk done: 120 steps in 109.1s, first loss 25.1645, last loss 4.3328
+$ python3 train_lora.py --mode train --start 120 --end 300 --resume
+step 270 loss 2.4249 elapsed 146s
+step 280 loss 1.7128 elapsed 156s
+step 290 loss 8.8961 elapsed 165s
+chunk done: 180 steps in 173.5s, first loss 0.0331, last loss 0.0096
+$ python3 train_lora.py --mode train --start 300 --end 480 --resume
+step 450 loss 0.0052 elapsed 141s
+step 460 loss 0.0072 elapsed 152s
+step 470 loss 3.4237 elapsed 161s
+chunk done: 180 steps in 169.6s, first loss 5.2602, last loss 1.1178
+
+$ python3 train_lora.py --mode eval   (adapter_lr1e3, max_len 192)
+base  {"n": 100, "accuracy": 0.46, "recall": {"yes": 0.464, "no": 0.667, "maybe": 0.0}, "confusion": {"yes": {"no": 30, "yes": 26}, "maybe": {"no": 11, "yes": 3}, "no": {"no": 20, "yes": 10}}, "seconds": 32.9, "pred_counts": {"yes": 39, "no": 61, "maybe": 0}}
+tuned {"n": 100, "accuracy": 0.3, "recall": {"yes": 0.0, "no": 1.0, "maybe": 0.0}, "confusion": {"yes": {"no": 56}, "maybe": {"no": 14}, "no": {"no": 30}}, "seconds": 35.8, "pred_counts": {"yes": 0, "no": 100, "maybe": 0}}
+majority baseline 0.56
+
+RUN B  max_len 192, lr 2e-4, 240 steps in 1 chunk
+step 210 loss 0.0796 elapsed 207s
+step 220 loss 0.5593 elapsed 217s
+step 230 loss 0.0677 elapsed 227s
+chunk done: 240 steps in 236.6s, first loss 25.1645, last loss 0.1392
+$ python3 train_lora.py --mode eval --out adapter_lr2e4
+base  accuracy 0.46 (same val rows as run A)
+tuned {"n": 100, "accuracy": 0.3, "recall": {"yes": 0.0, "no": 1.0, "maybe": 0.0}, "confusion": {"yes": {"no": 56}, "maybe": {"no": 14}, "no": {"no": 30}}, "pred_counts": {"yes": 0, "no": 100, "maybe": 0}}
+majority baseline 0.56
+
+RUN C  max_len 192, lr 5e-5, 120 steps
+step 110 loss 3.0535 elapsed 107s
+chunk done: 120 steps in 117.0s, first loss 25.1645, last loss 0.1104
+$ python3 train_lora.py --mode eval --out adapter_lr5e5
+base  {"n": 100, "accuracy": 0.46, "recall": {"yes": 0.464, "no": 0.667, "maybe": 0.0}, "pred_counts": {"yes": 39, "no": 61, "maybe": 0}}
+tuned {"n": 100, "accuracy": 0.5, "recall": {"yes": 0.75, "no": 0.267, "maybe": 0.0}, "confusion": {"yes": {"yes": 42, "no": 14}, "maybe": {"no": 6, "yes": 8}, "no": {"yes": 22, "no": 8}}, "pred_counts": {"yes": 72, "no": 28, "maybe": 0}}
+majority baseline 0.56
+
+RUN D  max_len 512 (full context, mean prompt 372.7 tokens), lr 5e-5, 120 steps in 2 chunks
+step 40 loss 0.1084 elapsed 75s
+step 50 loss 0.0228 elapsed 91s
+chunk done: 60 steps in 106.7s, first loss 24.5978, last loss 4.2663
+step 110 loss 3.1133 elapsed 90s
+chunk done: 60 steps in 106.2s, first loss 0.0395, last loss 0.1761
+$ python3 train_lora.py --mode eval --max_len 512 --out adapter_full
+base  {"n": 100, "accuracy": 0.32, "recall": {"yes": 0.054, "no": 0.967, "maybe": 0.0}, "pred_counts": {"yes": 4, "no": 96, "maybe": 0}}
+tuned {"n": 100, "accuracy": 0.33, "recall": {"yes": 0.107, "no": 0.9, "maybe": 0.0}, "confusion": {"yes": {"no": 50, "yes": 6}, "maybe": {"no": 13, "yes": 1}, "no": {"no": 27, "yes": 3}}, "pred_counts": {"yes": 10, "no": 90, "maybe": 0}}
+majority baseline 0.56
+
+DATA MEASUREMENT (tokenizer of SmolLM2-135M-Instruct, real):
+n 900 mean 372.7 median 367.0 p90 504 max 856
+over 192 tokens: 881 (97.9%)
+train labels: yes 496 / no 308 / maybe 96
+val labels: yes 56 / no 30 / maybe 14
+
+VERDICT: no configuration beats the majority baseline 0.56. Best tuned 0.50 (run C) against base 0.46.
+All tuned runs put 0.0 recall on "maybe". Train loss falls to 0.01-0.18 within one epoch on 120-480 rows:
+overfitting plus a one-token objective that teaches the label prior instead of reading the abstract.
+No metric in this log is estimated. No training run is claimed that did not happen.
+Next: full-answer SFT, class-balanced batches, early stop on val loss, question placed last, and the
+Qwen3-1.7B GPU run from Day 1.
