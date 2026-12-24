@@ -1,0 +1,60 @@
+Track 11 Day 4 - sentence quality run log (2026-12-24)
+=======================================================
+Host: this sandbox, CPU only, no GPU. torch 2.16.0+cpu, transformers 5.27.1.
+Base model: HuggingFaceTB/SmolLM2-135M-Instruct (Apache-2.0), fp32.
+Adapter: t11/day03/adapter_sft, the step 450 checkpoint from Day 3
+         (LoRA r=16 alpha=32, 4,884,480 trainable, 3.50 pct).
+Data: t11/day03/val_full.jsonl, the same 100 held out PubMedQA rows (allowed item 16).
+Decoding: greedy, max_new_tokens 64, no_repeat_ngram_size 4, prompt capped at 320 tokens.
+Gold reference: the first sentence of PubMedQA LONG_ANSWER, quoted from the abstract.
+
+What was measured
+  rouge_l_f        ROUGE-L F1 between the generated answer sentence and the gold sentence
+  ground_precision share of content words in the generated sentence that appear in the abstract
+  gold_cover       share of gold content words that the generated sentence covers
+
+Command sequence (all real, all on this host)
+  python3 t11/day04/eval_rouge.py --tag base  --start 0  --end 50   76.5 s
+  python3 t11/day04/eval_rouge.py --tag base  --start 50 --end 100  81.5 s
+  python3 t11/day04/eval_rouge.py --tag tuned --start 0  --end 50   87.8 s
+  python3 t11/day04/eval_rouge.py --tag tuned --start 50 --end 100  77.6 s
+  python3 t11/day04/eval_rouge.py --tag base  --summarize
+  python3 t11/day04/eval_rouge.py --tag tuned --summarize
+
+Results, 100 val rows each
+  metric              base     tuned    delta
+  rouge_l_f           0.1068   0.1836   +0.0768  (+72 pct)
+  rouge_l_p           0.1038   0.2003   +0.0965
+  rouge_l_r           0.1360   0.2139   +0.0779
+  ground_precision    0.4625   0.5426   +0.0801
+  gold_cover          0.1104   0.1924   +0.0820
+  empty sentence      21/100   2/100
+
+Format compliance, first token of the free generation
+  base  : starts with a label 28/100 (yes 26, no 2)
+  tuned : starts with a label 30/100 (maybe 30, yes 0, no 0)
+  The other 70-72 rows run on from the abstract instead of answering. That is a real
+  regression in instruction following: the Day 3 training pushed the model to write
+  abstract sentences, and it lost the label-first habit.
+
+Honest reading
+  - The sentence claim from Day 3 holds. Tuned ROUGE-L F1 is 0.184 against 0.107 for
+    the base model on the same 100 rows, and 92 more rows out of 100 get some sentence
+    at all instead of 79.
+  - The sentences are still mostly abstract fragments, not clean claims. gold_cover 0.192
+    says the tuned sentence covers about a fifth of the gold sentence content. Ground
+    precision 0.543 says about half of what it writes is in the abstract, half is drift.
+  - Label formatting collapsed. When the tuned model does emit a label it is always
+    "maybe". Accuracy is not reported for this run because the free generation does not
+    answer the label question in 70 rows.
+  - Ceiling is still the data and the size. 1488 balanced rows, 94 real "maybe" rows and a
+    135M model. A 1.7B base on a free Colab T4 is still BLOCKED-TOOL, and no T4 numbers
+    are written here.
+
+Next
+  - Two stage: retrieve the citing sentence first (extractive, no model), then let the model
+    write the label plus that sentence. That fixes format and grounding together.
+  - Add a label-first constraint to decoding (force one of the three label tokens), then
+    re-measure ROUGE-L on rows that pass the format check.
+  - When a T4 exists: Qwen3-1.7B-unsloth-bnb-4bit, 4 bit, 1 epoch on all 1488 rows, same
+    three metrics, same 100 val rows, so the numbers compare.
