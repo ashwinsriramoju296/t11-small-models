@@ -1,0 +1,28 @@
+{
+ "source": "t11/day01/ori_pqal.json",
+ "source_records": 1000,
+ "kept": 1000,
+ "dropped_missing_field": 0,
+ "train_raw": 900,
+ "train_balanced": 1488,
+ "val": 100,
+ "train_raw_labels": {
+  "maybe": 94,
+  "no": 310,
+  "yes": 496
+ },
+ "train_balanced_labels": {
+  "maybe": 496,
+  "no": 496,
+  "yes": 496
+ },
+ "val_labels": {
+  "maybe": 16,
+  "no": 28,
+  "yes": 56
+ },
+ "answer_chars_mean": 150.6,
+ "user_chars_mean": 1466.5,
+ "seed": 20261223,
+ "notes": "answer = label + first sentence of LONG_ANSWER, question last, context tail capped at 4200 chars"
+}

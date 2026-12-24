@@ -1,0 +1,69 @@
+Track 11 Day 3 run log - 2026-12-23, host: Freebuff cloud CPU (no GPU)
+All numbers below come from the scripts in this folder on this host.
+
+Data (python3 prepare_full.py, real output)
+  source              t11/day01/ori_pqal.json (PubMedQA, allowed item 16), 1000 records
+  kept                1000 (0 dropped, every record had question, context, label, LONG_ANSWER)
+  train raw            900   labels: yes 496 / no 310 / maybe 94
+  train balanced      1488   labels: yes 496 / no 496 / maybe 496 (oversampled, seed 20261223)
+  val                  100   labels: yes 56 / no 28 / maybe 16
+  answer target        label + first sentence of LONG_ANSWER, mean 150.6 chars
+  prompt               mean 1466.5 chars, context tail capped at 4200 chars, question last
+  max_len              320 tokens
+
+Model (python3 train_sft.py)
+  base                 HuggingFaceTB/SmolLM2-135M-Instruct, Apache-2.0, fp32 CPU
+  adapter              LoRA r=16 alpha=32 dropout=0.05 on 7 linear layers
+  trainable            4,884,480 of 139,399,488 params = 3.5039 pct
+  objective            causal LM loss on the whole answer (label + citing sentence)
+  schedule             600 steps requested, lr 2e-4, AdamW, grad clip 1.0, 2 torch threads
+  chunking             runs in 150 step chunks under the 5 minute command limit,
+                       optimizer state reset at each chunk, adapter weights carried over
+
+Training, measured
+  steps   0-150   223.3 s   first loss 2.4447   last 2.3021   mean last10 2.3149
+  steps 150-300   213.9 s   first loss 2.5851   last 1.9581   mean last10 1.8865
+  steps 300-450   216.3 s   first loss 3.1030   last 2.4358   mean last10 2.4557
+  steps 450-600   218.6 s   first loss 1.5795   last 2.7304   mean last10 2.0536
+
+Early stop on validation loss (40 val rows, full-answer loss)
+  base model                       2.9880
+  adapter at step 300              2.2361
+  adapter at step 450              2.1792   <- best, this checkpoint is the day 3 result
+  adapter at step 600              2.1854   <- worse, so training stopped here
+  The step 600 run is kept on disk as adapter_sft_600 but is NOT the result.
+
+Label quality, 100 val rows, first answer token scored at the last prompt position
+  base   accuracy 0.330   macro recall 0.321   recall yes 0.214 / no 0.750 / maybe 0.000
+         predictions yes 24 / no 75 / maybe 1
+  tuned  accuracy 0.300   macro recall 0.333   recall yes 0.071 / no 0.929 / maybe 0.000
+         predictions yes 6 / no 91 / maybe 3
+  tuned confusion (gold -> predicted):
+         yes   -> yes 4,  no 51, maybe 1
+         no    -> yes 1,  no 26, maybe 1
+         maybe -> yes 1,  no 14, maybe 1
+  majority baseline (always yes) = 0.560 accuracy, 0.333 macro recall
+
+Honest reading
+  - Full-answer SFT cut validation loss by 0.81 nats (2.988 -> 2.179). The model learned
+    to write the answer sentence shape. That part worked.
+  - The yes/no/maybe decision did NOT get better. Macro recall 0.333 equals the majority
+    baseline exactly; accuracy fell from 0.330 to 0.300. The adapter moved the decision
+    toward "no" instead of "yes".
+  - "maybe" recall is 0.000 in both runs. With 16 val rows and 94 real train rows the class
+    has no usable signal at this scale.
+  - Generated answers are readable for yes/no (see eval_tuned.json samples), for example
+    gold "yes" -> "maybe Histological features do not influence the clinical presentation..."
+    which shows the class prior is still the problem, not the sentence.
+  - No GPU on this host. A 1.7B base model on a free T4 is still BLOCKED-TOOL.
+    Do not write a T4 loss curve for this day; the only real run is the CPU one above.
+
+Day 4 direction
+  - Stop tuning the label decision on PubMedQA with a 135M model. Two days of evidence say
+    the ceiling is the class prior.
+  - Next: use the tuned model for what it does show, answer sentence generation, and measure
+    that with ROUGE-L / exact citation overlap against LONG_ANSWER instead of label recall.
+  - Keep the label task, but give it a separate head or two-stage setup: retrieve the citing
+    sentence first, then answer from that sentence only.
+  - When a T4 is available: same notebook with Qwen3-1.7B-unsloth-bnb-4bit, 4-bit, 1 epoch on
+    all 1488 balanced rows, and report the same macro recall so the numbers compare.
