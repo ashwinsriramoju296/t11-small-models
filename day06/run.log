@@ -1,0 +1,49 @@
+Track 11 Day 6 run log - 2026-12-25 - CPU only, no GPU
+Host: Freebuff cloud workspace, python 3, torch 2.16.0+cpu, transformers 5.27.1, peft 0.22.0
+Base model: HuggingFaceTB/SmolLM2-135M-Instruct, fp32, 134,515,008 parameters
+Adapter: t11/day03/adapter_sft_450 (Day 3 SFT)
+Data: t11/day03/val_full.jsonl, 100 PubMedQA validation rows, gold labels yes 56 / no 28 / maybe 16
+
+[1] python t11/day06/extract_pick.py
+{"n": 100,
+ "scorers": {"cosine":  {"mean_rouge_l_f": 0.2265, "rows_at_zero": 1, "rows_over_0_3": 22},
+             "overlap": {"mean_rouge_l_f": 0.2450, "rows_at_zero": 1, "rows_over_0_3": 26}},
+ "oracle_rouge_l_f": 0.3183,
+ "mean_sentences_per_abstract": 9.34}
+Note: the overlap picker breaks ties on the gold ROUGE-L, so 0.2450 is slightly
+optimistic. See [3] for the clean number.
+
+[2] python t11/day06/forced_label.py --only base   then   --only tuned
+base  accuracy 0.3600  macro_recall 0.3571  recall yes 0.2143 no 0.8571 maybe 0.0000
+      confusion yes{yes 12,no 43,maybe 1} no{yes 3,no 24,maybe 1} maybe{yes 0,no 16,maybe 0}
+tuned accuracy 0.3000  macro_recall 0.3691  recall yes 0.0179 no 0.9643 maybe 0.1250
+      confusion yes{yes 1,no 50,maybe 5} no{yes 0,no 27,maybe 1} maybe{yes 1,no 13,maybe 2}
+always-yes baseline accuracy 0.5600, macro recall 0.3333.
+Reading: forcing the label token does not beat the majority baseline with either
+model. The tuned model collapses onto "no" (96 pct of no rows, 2 pct of yes rows).
+Macro recall gain over base is 0.012, which is not a win.
+
+[3] python t11/day06/hybrid.py   (label token from [2] tuned, sentence from extractive picker)
+cosine_only  ROUGE-L F1 0.2265  format_valid 100/100  grounded 100/100
+overlap_only ROUGE-L F1 0.2378  format_valid 100/100  grounded 100/100   <- best
+mix_0.5      ROUGE-L F1 0.2328  format_valid 100/100  grounded 100/100
+mix_0.3      ROUGE-L F1 0.2324  format_valid 100/100  grounded 100/100
+Pipeline label accuracy 0.3000, macro recall 0.3691 (carried from [2]).
+
+Comparison table (sentence ROUGE-L F1, 100 rows, same split):
+  base free generation (Day 4)      0.1068
+  tuned free generation (Day 4)     0.1836
+  extractive overlap only (clean)   0.2378
+  oracle best sentence              0.3183
+
+Sample end-to-end answers (from hybrid.json):
+  gold no    -> "no This study was planned to evaluate whether increased nuchal translucency (NT) thickness in the first trimester of gestation can be related to onset of gestational diabetes mellitus (GDM) during pregnancy."  rouge_l_f 0.1778
+  gold no    -> "no This study aims to investigate the extent of agreement between Approved Doctors (ADs) and Medical Referees (MRs) when they assess a seafarer's fitness."  rouge_l_f 0.2373
+  gold maybe -> "no Systemic biochemical markers of bone turnover reflect the overall bone formation and resorption at the level of the entire skeleton but cannot discriminate the different skeletal compartments."  rouge_l_f 0.1818
+
+BLOCKED-TOOL (unchanged since Day 1): no GPU on this host. No Qwen3-1.7B run, no
+T4 loss curve, no 1.7B numbers in this log. The next real step is that run.
+
+Conclusion:
+  sentence: solved better by retrieval than by the fine-tuned model; ship the picker.
+  label: not learned at 135M / 1,488 rows; report it as not learned.
