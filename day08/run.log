@@ -1,0 +1,380 @@
+label token ids {'yes': 9805, 'no': 787, 'maybe': 5196}
+smoke: batches 496 val rows 100
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]
+Loading weights:  27%|██▋       | 73/272 [00:00<00:00, 729.50it/s]
+Loading weights:  54%|█████▎      | 146/272 [00:00<00:00, 705.88it/s]
+Loading weights:  80%|███████▉   | 217/272 [00:00<00:00, 690.01it/s]
+Loading weights: 100%|██████████| 272/272 [00:00<00:00, 700.45it/s]
+== day08 reset smoke ==
+label token ids {'yes': 9805, 'no': 787, 'maybe': 5196}
+trainable params: 4,884,480 || all params: 139,399,488 || trainable%: 3.5039
+/workspace/chats/7573f8244109d2bd7ef10996/work/t11/day08/train_label_balanced.py:202: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  batch_loss += float(loss)
+batch 0 loss 23.7718 len [312, 495, 512] t 19s
+batch 2 loss 16.8314 len [419, 456, 366] t 54s
+batch 4 loss 12.4756 len [249, 207, 392] t 82s
+batch 6 loss 8.9417 len [396, 512, 452] t 116s
+{
+ "start": 0,
+ "end": 8,
+ "batches": 8,
+ "examples": 24,
+ "seconds": 131.8,
+ "val_loss": 5.7805,
+ "val_rows": 24,
+ "first_loss": 23.7718,
+ "last_loss": 7.1462,
+ "mean_last4": 9.7509,
+ "early_stop": false
+}
+label token ids {'yes': 9805, 'no': 787, 'maybe': 5196}
+resumed adapter from t11/day08/ckpt_8
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+batch 8 loss 5.6466 len [446, 440, 179] t 16s
+batch 10 loss 2.1449 len [329, 297, 456] t 44s
+batch 12 loss 1.5008 len [420, 448, 376] t 77s
+batch 14 loss 1.0642 len [208, 364, 264] t 102s
+{
+ "start": 8,
+ "end": 16,
+ "batches": 8,
+ "examples": 24,
+ "seconds": 116.5,
+ "val_loss": 1.4101,
+ "val_rows": 24,
+ "first_loss": 5.6466,
+ "last_loss": 1.4145,
+ "mean_last4": 1.3286,
+ "early_stop": false
+}
+label token ids {'yes': 9805, 'no': 787, 'maybe': 5196}
+resumed adapter from t11/day08/ckpt_16
+batch 16 loss 1.2822 len [329, 264, 345] t 15s
+batch 18 loss 1.3511 len [511, 267, 355] t 51s
+batch 20 loss 2.8469 len [263, 165, 512] t 79s
+batch 22 loss 1.4632 len [483, 421, 271] t 110s
+{
+ "start": 16,
+ "end": 24,
+ "batches": 8,
+ "examples": 24,
+ "seconds": 124.4,
+ "val_loss": 1.2138,
+ "val_rows": 24,
+ "first_loss": 1.2822,
+ "last_loss": 1.1626,
+ "mean_last4": 1.6828,
+ "early_stop": false
+}
+label token ids {'yes': 9805, 'no': 787, 'maybe': 5196}
+resumed adapter from t11/day08/ckpt_24
+batch 24 loss 1.1785 len [263, 461, 329] t 15s
+batch 26 loss 2.1651 len [460, 481, 512] t 49s
+batch 28 loss 1.0940 len [315, 343, 327] t 75s
+batch 30 loss 1.1864 len [297, 335, 373] t 99s
+{
+ "start": 24,
+ "end": 32,
+ "batches": 8,
+ "examples": 24,
+ "seconds": 110.3,
+ "val_loss": 1.1883,
+ "val_rows": 24,
+ "first_loss": 1.1785,
+ "last_loss": 1.3509,
+ "mean_last4": 1.2018,
+ "early_stop": false
+}
+label token ids {'yes': 9805, 'no': 787, 'maybe': 5196}
+resumed adapter from t11/day08/ckpt_32
+batch 32 loss 1.2456 len [355, 324, 463] t 19s
+batch 34 loss 1.3041 len [512, 388, 420] t 50s
+batch 36 loss 1.3127 len [387, 354, 112] t 80s
+batch 38 loss 1.1572 len [222, 412, 374] t 106s
+{
+ "start": 32,
+ "end": 40,
+ "batches": 8,
+ "examples": 24,
+ "seconds": 123.5,
+ "val_loss": 1.2144,
+ "val_rows": 24,
+ "first_loss": 1.2456,
+ "last_loss": 1.046,
+ "mean_last4": 1.1662,
+ "early_stop": true
+}
+label token ids {'yes': 9805, 'no': 787, 'maybe': 5196}
+{
+ "tag": "tuned",
+ "n": 100,
+ "accuracy": 0.3,
+ "macro_recall": 0.3333,
+ "per_class_recall": {
+  "yes": 0.0,
+  "no": 1.0,
+  "maybe": 0.0
+ },
+ "gold_counts": {
+  "yes": 56,
+  "no": 30,
+  "maybe": 14
+ },
+ "pred_counts": {
+  "yes": 0,
+  "no": 100,
+  "maybe": 0
+ },
+ "val_always_yes_accuracy": 0.56,
+ "locked_always_yes_accuracy": 0.552,
+ "locked_always_yes_macro_recall": 0.333,
+ "confusion": {
+  "yes": {
+   "yes": 0,
+   "no": 56,
+   "maybe": 0
+  },
+  "no": {
+   "yes": 0,
+   "no": 30,
+   "maybe": 0
+  },
+  "maybe": {
+   "yes": 0,
+   "no": 14,
+   "maybe": 0
+  }
+ },
+ "seconds": 240.0
+}
+wrote t11/day08/eval_tuned.json
+label token ids {'yes': 9805, 'no': 787, 'maybe': 5196}
+{
+ "tag": "base",
+ "n": 100,
+ "accuracy": 0.3,
+ "macro_recall": 0.3282,
+ "per_class_recall": {
+  "yes": 0.0179,
+  "no": 0.9667,
+  "maybe": 0.0
+ },
+ "gold_counts": {
+  "yes": 56,
+  "no": 30,
+  "maybe": 14
+ },
+ "pred_counts": {
+  "yes": 2,
+  "no": 98,
+  "maybe": 0
+ },
+ "val_always_yes_accuracy": 0.56,
+ "locked_always_yes_accuracy": 0.552,
+ "locked_always_yes_macro_recall": 0.333,
+ "confusion": {
+  "yes": {
+   "yes": 1,
+   "no": 55,
+   "maybe": 0
+  },
+  "no": {
+   "yes": 1,
+   "no": 29,
+   "maybe": 0
+  },
+  "maybe": {
+   "yes": 0,
+   "no": 14,
+   "maybe": 0
+  }
+ },
+ "seconds": 213.9
+}
+wrote t11/day08/eval_base.json
+{
+ "n": 100,
+ "picker": {
+  "scorer": "overlap_only_clean_tie",
+  "mean_rouge_l_f": 0.211,
+  "grounded": 100
+ },
+ "label": {
+  "tuned_only": {
+   "tag": "tuned_only",
+   "n": 100,
+   "accuracy": 0.3,
+   "macro_recall": 0.3333,
+   "per_class_recall": {
+    "yes": 0.0,
+    "no": 1.0,
+    "maybe": 0.0
+   },
+   "gold_counts": {
+    "yes": 56,
+    "no": 30,
+    "maybe": 14
+   },
+   "pred_counts": {
+    "yes": 0,
+    "no": 100,
+    "maybe": 0
+   },
+   "val_always_yes_accuracy": 0.56,
+   "confusion": {
+    "yes": {
+     "yes": 0,
+     "no": 56,
+     "maybe": 0
+    },
+    "no": {
+     "yes": 0,
+     "no": 30,
+     "maybe": 0
+    },
+    "maybe": {
+     "yes": 0,
+     "no": 14,
+     "maybe": 0
+    }
+   }
+  },
+  "rule_only": {
+   "tag": "rule_only",
+   "n": 100,
+   "accuracy": 0.53,
+   "macro_recall": 0.3512,
+   "per_class_recall": {
+    "yes": 0.9107,
+    "no": 0.0,
+    "maybe": 0.1429
+   },
+   "gold_counts": {
+    "yes": 56,
+    "no": 30,
+    "maybe": 14
+   },
+   "pred_counts": {
+    "yes": 90,
+    "no": 1,
+    "maybe": 9
+   },
+   "val_always_yes_accuracy": 0.56,
+   "confusion": {
+    "yes": {
+     "yes": 51,
+     "no": 0,
+     "maybe": 5
+    },
+    "no": {
+     "yes": 28,
+     "no": 0,
+     "maybe": 2
+    },
+    "maybe": {
+     "yes": 11,
+     "no": 1,
+     "maybe": 2
+    }
+   }
+  },
+  "rule_plus_tuned_bonus_8.0": {
+   "tag": "rule_plus_tuned_bonus_8.0",
+   "n": 100,
+   "accuracy": 0.53,
+   "macro_recall": 0.3512,
+   "per_class_recall": {
+    "yes": 0.9107,
+    "no": 0.0,
+    "maybe": 0.1429
+   },
+   "gold_counts": {
+    "yes": 56,
+    "no": 30,
+    "maybe": 14
+   },
+   "pred_counts": {
+    "yes": 90,
+    "no": 1,
+    "maybe": 9
+   },
+   "val_always_yes_accuracy": 0.56,
+   "confusion": {
+    "yes": {
+     "yes": 51,
+     "no": 0,
+     "maybe": 5
+    },
+    "no": {
+     "yes": 28,
+     "no": 0,
+     "maybe": 2
+    },
+    "maybe": {
+     "yes": 11,
+     "no": 1,
+     "maybe": 2
+    }
+   }
+  }
+ },
+ "bonus_sweep_tuned_on_val": {
+  "0.0": {
+   "accuracy": 0.3,
+   "macro_recall": 0.3333
+  },
+  "1.0": {
+   "accuracy": 0.31,
+   "macro_recall": 0.3341
+  },
+  "2.0": {
+   "accuracy": 0.49,
+   "macro_recall": 0.3329
+  },
+  "4.0": {
+   "accuracy": 0.52,
+   "macro_recall": 0.3377
+  },
+  "8.0": {
+   "accuracy": 0.53,
+   "macro_recall": 0.3512
+  },
+  "16.0": {
+   "accuracy": 0.53,
+   "macro_recall": 0.3512
+  },
+  "32.0": {
+   "accuracy": 0.53,
+   "macro_recall": 0.3512
+  }
+ },
+ "note": "Two-stage path: stage 1 is the extractive overlap picker (no model); stage 2 combines the Day 8 balanced adapter logits with a cue rule over the picked sentence. The bonus 8.0 is fixed before look at the val score; the sweep is shown for reference and is tuned on val."
+}
+== GET /v1/models ==
+{"object": "list", "data": [{"id": "t11-day08-balanced-picker", "object": "model", "owned_by": "track11", "root": "HuggingFaceTB/SmolLM2-135M-Instruct", "adapter": "t11/day08/ckpt_best"}]}== POST /v1/chat/completions (3 real val rows) ==
+client: sending 3 real val rows to http://127.0.0.1:8098/v1/chat/completions
+{"http_status": 200, "gold_label": "yes", "status": "chat.completion", "answer": "yes Patients usually complain about numbness in the nasal tip after microfat injections.", "label_match": true, "usage": {"prompt_tokens": 199, "completion_tokens": 13, "total_tokens": 212}}
+{"http_status": 200, "gold_label": "no", "status": "chat.completion", "answer": "yes The purpose of this survey was to ascertain the most common surgical practices for attaining negative (tumor-free) surgical margins in patients desiring bre", "label_match": false, "usage": {"prompt_tokens": 215, "completion_tokens": 39, "total_tokens": 254}}
+{"http_status": 200, "gold_label": "no", "status": "chat.completion", "answer": "yes Anastomotic leakage is the most threatening early complication in sphincter-preserving rectal cancer surgery.", "label_match": false, "usage": {"prompt_tokens": 163, "completion_tokens": 14, "total_tokens": 177}}
+== label decision, 100 val rows ==
+always yes (val split)       acc 0.5600  macro_recall 0.3333  recall yes 1.000 no 0.000 maybe 0.000  preds {'yes': 100, 'no': 0, 'maybe': 0}
+base forced label            acc 0.3000  macro_recall 0.3282  recall yes 0.018 no 0.967 maybe 0.000  preds {'yes': 2, 'no': 98, 'maybe': 0}
+day08 balanced tuned         acc 0.3000  macro_recall 0.3333  recall yes 0.000 no 1.000 maybe 0.000  preds {'yes': 0, 'no': 100, 'maybe': 0}
+locked full-1000 always-yes baseline: accuracy 0.552 macro recall 0.333
+== val loss per chunk (24 balanced val rows) ==
+batches   0-8   examples  24 val_loss 5.7805 train_last 7.1462 early_stop False
+batches   8-16  examples  24 val_loss 1.4101 train_last 1.4145 early_stop False
+batches  16-24  examples  24 val_loss 1.2138 train_last 1.1626 early_stop False
+batches  24-32  examples  24 val_loss 1.1883 train_last 1.3509 early_stop False
+batches  32-40  examples  24 val_loss 1.2144 train_last 1.046 early_stop True
+== two stage ==
+picker mean ROUGE-L F1 0.211
+tuned_only                   acc 0.3000  macro_recall 0.3333  recall yes 0.000 no 1.000 maybe 0.000  preds {'yes': 0, 'no': 100, 'maybe': 0}
+rule_only                    acc 0.5300  macro_recall 0.3512  recall yes 0.911 no 0.000 maybe 0.143  preds {'yes': 90, 'no': 1, 'maybe': 9}
+rule_plus_tuned_bonus_8.0    acc 0.5300  macro_recall 0.3512  recall yes 0.911 no 0.000 maybe 0.143  preds {'yes': 90, 'no': 1, 'maybe': 9}
+== serving ==
+logged request/response pairs: 3
+wrote t11/day08/results.json
+
+BLOCKED-TOOL: GPU. No GPU on this host (2 vCPU, 4 GB RAM, CPU only). Qwen3-1.7B / T4 run is still blocked. No 1.7B number is written on day 8.
