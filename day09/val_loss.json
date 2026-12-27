@@ -1,1 +1,106 @@
-PLACEHOLDER
+[
+ {
+  "start": 0,
+  "end": 8,
+  "batches": 8,
+  "examples": 24,
+  "lr": 0.0002,
+  "max_len": 320,
+  "seconds": 141.2,
+  "val_loss": 3.2282,
+  "val_rows": 24,
+  "first_loss": 13.8606,
+  "last_loss": 4.0029,
+  "mean_last4": 6.7529,
+  "early_stop": false,
+  "adapter": "t11/day09/ckpt_8",
+  "losses": [
+   13.8606,
+   13.2339,
+   12.2244,
+   9.987,
+   8.8592,
+   7.9424,
+   6.207,
+   4.0029
+  ]
+ },
+ {
+  "start": 8,
+  "end": 16,
+  "batches": 8,
+  "examples": 24,
+  "lr": 0.0002,
+  "max_len": 320,
+  "seconds": 130.7,
+  "val_loss": 1.5654,
+  "val_rows": 24,
+  "first_loss": 2.4646,
+  "last_loss": 1.7932,
+  "mean_last4": 1.5481,
+  "early_stop": false,
+  "adapter": "t11/day09/ckpt_16",
+  "losses": [
+   2.4646,
+   3.111,
+   2.8623,
+   1.9897,
+   1.5706,
+   1.4647,
+   1.3639,
+   1.7932
+  ]
+ },
+ {
+  "start": 16,
+  "end": 24,
+  "batches": 8,
+  "examples": 24,
+  "lr": 0.0002,
+  "max_len": 320,
+  "seconds": 133.0,
+  "val_loss": 1.2983,
+  "val_rows": 24,
+  "first_loss": 1.3308,
+  "last_loss": 1.3818,
+  "mean_last4": 1.3354,
+  "early_stop": false,
+  "adapter": "t11/day09/ckpt_24",
+  "losses": [
+   1.3308,
+   1.6963,
+   1.3386,
+   1.1406,
+   1.3769,
+   0.7261,
+   1.8569,
+   1.3818
+  ]
+ },
+ {
+  "start": 24,
+  "end": 32,
+  "batches": 8,
+  "examples": 24,
+  "lr": 0.0002,
+  "max_len": 320,
+  "seconds": 125.1,
+  "val_loss": 1.4119,
+  "val_rows": 24,
+  "first_loss": 1.4828,
+  "last_loss": 1.4781,
+  "mean_last4": 1.2656,
+  "early_stop": true,
+  "adapter": "t11/day09/ckpt_32",
+  "losses": [
+   1.4828,
+   0.9455,
+   1.1231,
+   1.0588,
+   1.1549,
+   1.345,
+   1.0845,
+   1.4781
+  ]
+ }
+]
