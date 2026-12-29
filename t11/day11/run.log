@@ -1,0 +1,48 @@
+# Track 11 Day 11 run log (2026-12-29)
+
+## GPU status
+No GPU on host. torch.cuda.is_available() == False.
+Qwen3-1.7B on T4 stays BLOCKED-TOOL (logged once, no 1.7B number written).
+
+## eval_served.py (served path on 100 val rows)
+Command: python3 t11/day11/eval_served.py
+Result:
+{
+  "n": 100,
+  "label_accuracy": 0.52,
+  "macro_recall": 0.3304,
+  "per_class_recall": {"yes": 0.8929, "no": 0.0357, "maybe": 0.0625},
+  "rouge_l_f1_sentence": 0.2378,
+  "valid_format_count": 100,
+  "valid_format_rate": 1.0
+}
+
+## train_balanced.py (CPU, 1 epoch, LoRA r=8)
+Command: python3 t11/day11/train_balanced.py
+trainable params: 460,800 || all params: 134,975,808 || trainable%: 0.3414
+steps: 372/372, ~75 min 45 s
+Result:
+{
+  "forced_label_accuracy": 0.29,
+  "forced_label_macro_recall": 0.3274,
+  "val_loss_final": 2.2392821311950684,
+  "beats_always_yes": false,
+  "seconds": 4550.6
+}
+Curve points: 15. Early stop: false (ran full epoch).
+Label did not beat always-yes (0.56). Real negative result.
+
+## Magnitude attempt
+Installed CLI 0.3.58 via curl -fsSL https://magnitude.dev/install.sh | sh
+Command: magnitude models pull "HuggingFaceTB/SmolLM2-135M-Instruct"
+Output: "This repository has no GGUF files Magnitude can use."
+BLOCKED-TOOL: SmolLM2 not in supported family list and no GGUF available.
+
+## Sastra attempt
+Command: pip install sastra
+Output: "ERROR: Could not find a version that satisfies the requirement sastra (from versions: none)"
+BLOCKED-TOOL: no installable package; hosted API needs an API key/account.
+
+## Conclusion
+Served path uses stdlib http.server (extractive overlap picker + cue label rule).
+No model/adapter on the served path. Magnitude and Sastra blocked; stdlib kept.
