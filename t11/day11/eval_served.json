@@ -1,0 +1,79 @@
+{
+  "n": 100,
+  "label_accuracy": 0.52,
+  "macro_recall": 0.3304,
+  "per_class_recall": {
+    "yes": 0.8929,
+    "no": 0.0357,
+    "maybe": 0.0625
+  },
+  "rouge_l_f1_sentence": 0.2378,
+  "valid_format_count": 100,
+  "valid_format_rate": 1.0,
+  "samples": [
+    {
+      "gold_label": "no",
+      "returned_label": "yes",
+      "label_match": false,
+      "valid_format": true,
+      "rouge_l_f1": 0.1778,
+      "picked_sentence": "This study was planned to evaluate whether increased nuchal translucency (NT) thickness in the first trimester of gestation can be related to onset of gestational diabetes mellitus (GDM) during pregna"
+    },
+    {
+      "gold_label": "no",
+      "returned_label": "yes",
+      "label_match": false,
+      "valid_format": true,
+      "rouge_l_f1": 0.2373,
+      "picked_sentence": "This study aims to investigate the extent of agreement between Approved Doctors (ADs) and Medical Referees (MRs) when they assess a seafarer's fitness."
+    },
+    {
+      "gold_label": "maybe",
+      "returned_label": "no",
+      "label_match": false,
+      "valid_format": true,
+      "rouge_l_f1": 0.1818,
+      "picked_sentence": "Systemic biochemical markers of bone turnover reflect the overall bone formation and resorption at the level of the entire skeleton but cannot discriminate the different skeletal compartments."
+    },
+    {
+      "gold_label": "no",
+      "returned_label": "yes",
+      "label_match": false,
+      "valid_format": true,
+      "rouge_l_f1": 0.1412,
+      "picked_sentence": "Of the 9681 women and 8888 men who attended risk assessment from 1967-1991, with follow-up period of up to 28 years, 706 women and 1700 men suffered a non-fatal myocardial infarction or coronary death"
+    },
+    {
+      "gold_label": "maybe",
+      "returned_label": "yes",
+      "label_match": false,
+      "valid_format": true,
+      "rouge_l_f1": 0.1455,
+      "picked_sentence": "To investigate the association between age-related macular degeneration (AMD) and the polymorphisms of HIF1A, a major vascular epithelial growth factor regulator under hypoxic conditions."
+    },
+    {
+      "gold_label": "no",
+      "returned_label": "yes",
+      "label_match": false,
+      "valid_format": true,
+      "rouge_l_f1": 0.3333,
+      "picked_sentence": "To determine if clinical variables assessed in relation to Albuterol aerosol treatments accurately identify children with pathologic radiographs during their initial episode of bronchospasm."
+    },
+    {
+      "gold_label": "yes",
+      "returned_label": "yes",
+      "label_match": true,
+      "valid_format": true,
+      "rouge_l_f1": 0.1846,
+      "picked_sentence": "A retrospective analysis of a contemporary series of patients with pituitary apoplexy was performed to ascertain whether the histopathological features influence the clinical presentation or the outco"
+    },
+    {
+      "gold_label": "yes",
+      "returned_label": "yes",
+      "label_match": true,
+      "valid_format": true,
+      "rouge_l_f1": 0.3265,
+      "picked_sentence": "To determine the prevalence and nature of global cognitive dysfunction and language deficits in an unselected population based cohort of patients with motor neuron disease (MND)."
+    }
+  ]
+}
