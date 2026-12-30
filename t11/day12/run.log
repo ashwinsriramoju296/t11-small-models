@@ -1,0 +1,31 @@
+# Track 11 Day 12 run log (2026-12-30)
+
+## GPU status
+No GPU on host. torch.cuda.is_available() == False.
+Qwen3-1.7B on T4 stays BLOCKED-TOOL (no 1.7B number written).
+
+## eval_served.py (served path on 100 val rows)
+Command: python3 t11/day12/eval_served.py
+Result:
+{
+  "n": 100,
+  "label_accuracy": 0.44,
+  "macro_recall": 0.3571,
+  "per_class_recall": {"yes": 0.5, "no": 0.5714, "maybe": 0.0},
+  "rouge_l_f1_sentence": 0.2378,
+  "valid_format_count": 100,
+  "valid_format_rate": 1.0
+}
+Side by side (same 100 val rows):
+  always-yes baseline: acc 0.56, macro 0.333, recall 1.000/0.000/0.000
+  base forced label:    acc 0.36, macro 0.3571, recall 0.2143/0.8571/0.0000
+  tuned raw argmax:     acc 0.32, macro 0.358,  recall 0.036/0.967/0.071
+  new path (few-shot):  acc 0.44, macro 0.3571, recall 0.5000/0.5714/0.0000
+Sentence ROUGE-L F1 for all served paths: 0.2378 (extractive overlap picker).
+
+## Notes
+Few-shot prompt uses 3 train examples (one per class) plus the target row.
+Label is a constrained single-token argmax over " yes"/" no"/" maybe".
+Maybe recall is 0.0: the base model never predicts "maybe" even with examples.
+Accuracy 0.44 is below the always-yes baseline (0.56). Reported as-is.
+No adapter weights or datasets are pushed.
