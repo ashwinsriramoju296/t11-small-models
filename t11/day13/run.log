@@ -1,0 +1,53 @@
+# Track 11 Day 13 run log (2026-12-31)
+
+## GPU status
+No GPU on host. torch.cuda.is_available() == False.
+CPU: AMD family 23 (Zen 2), 2 cores @ 3.32 GHz, 8 MB cache, CPU-only, gvisor sandbox.
+torch 2.16.0+cpu, transformers 5.27.1, python 3.12.3.
+
+## cross_fit (prior_adjust.py)
+Command: python3 t11/day13/prior_adjust.py
+Raw train rows: 900 (yes 496 / no 310 / maybe 94). 2-fold cross-fit, 450 per fold.
+Priors: yes 0.552, no 0.338, maybe 0.110. Alphas swept: 0,0.25,0.5,0.75,1.0,1.5.
+Fold scores (avg accuracy / avg macro recall):
+  alpha 0.0: acc 0.5011, macro 0.3344, recalls yes/no/maybe = 0.7695/0.2337/0.0000
+  alpha 0.25: acc 0.4867, macro 0.3514, recalls yes/no/maybe = 0.6261/0.4281/0.0000
+  alpha 0.5: acc 0.4556, macro 0.3588, recalls yes/no/maybe = 0.4437/0.6328/0.0000
+  alpha 0.75: acc 0.4256, macro 0.3566, recalls yes/no/maybe = 0.3034/0.7665/0.0000
+  alpha 1.0: acc 0.4067, macro 0.3566, recalls yes/no/maybe = 0.2033/0.8664/0.0000
+  alpha 1.5: acc 0.3500, macro 0.3330, recalls yes/no/maybe = 0.0331/0.9660/0.0000
+Chosen alpha (by avg macro recall): 0.5
+
+## eval_day13.py (prior-corrected path on 100 val rows)
+Command: python3 t11/day13/eval_day13.py
+{
+  "n": 100,
+  "chosen_alpha": 0.5,
+  "label_accuracy": 0.38,
+  "macro_recall": 0.381,
+  "per_class_recall": {
+    "yes": 0.2143,
+    "no": 0.9286,
+    "maybe": 0.0
+  },
+  "rouge_l_f1_sentence": 0.2378,
+  "valid_format_count": 100,
+  "valid_format_rate": 1.0,
+  "latency_ms_per_row": {
+    "mean": 1914.38,
+    "p95": 2131.59,
+    "min": 1532.02,
+    "max": 2265.57
+  }
+}
+
+Side by side (same 100 val rows):
+  always-yes baseline: acc 0.56, macro 0.333, recall 1.000/0.000/0.000
+  base forced label:    acc 0.36, macro 0.3571, recall 0.2143/0.8571/0.0000
+  day12 few-shot:       acc 0.44, macro 0.3571, recall 0.5000/0.5714/0.0000
+  day13 prior-corrected: acc 0.38, macro 0.381, recall 0.2143/0.9286/0.0000
+Sentence ROUGE-L F1 (extractive picker): 0.2378 for all served paths.
+Maybe recall stays 0.0: the 135M base model never produces 'maybe'.
+Prior correction (alpha 0.5) lifts macro recall 0.3571 -> 0.381 but drops accuracy 0.44 -> 0.38
+and does not lift 'maybe' recall (still 0.0). Reported as-is.
+Latency: mean 1914.38 ms/row, p95 2131.59 ms/row over 100 val rows.
