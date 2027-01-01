@@ -1,0 +1,66 @@
+{
+  "day": 14,
+  "date": "2027-01-01",
+  "owner": "Ashwin Sriramoju",
+  "approach": "class-balanced numpy feature classifier (TF-IDF + logistic regression) with per-class weights and confidence band routing low-confidence rows to maybe; calibrated on held-out fold only",
+  "splits": {
+    "train": 702,
+    "cal_fold": 99,
+    "val": 100,
+    "test": 99
+  },
+  "chosen_tau": 0.3,
+  "val": {
+    "accuracy": 0.42,
+    "macro_recall": 0.3631,
+    "per_class_recall": {
+      "yes": 0.4643,
+      "no": 0.5,
+      "maybe": 0.125
+    },
+    "rouge_l_f1_sentence": 0.2358
+  },
+  "latency_ms_per_row": {
+    "mean": 0.22,
+    "p95": 0.33,
+    "min": 0.07,
+    "max": 0.37
+  },
+  "cpu": {
+    "model_name": "AMD (AuthenticAMD) family 25 (Zen 3), 2 cores @ 3.27 GHz, 8 MB cache, CPU-only, no GPU",
+    "logical_cores": 2,
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "gpu": "none"
+  },
+  "comparison": {
+    "always_yes_baseline": {
+      "accuracy": 0.56,
+      "macro_recall": 0.333,
+      "per_class_recall": {
+        "yes": 1.0,
+        "no": 0.0,
+        "maybe": 0.0
+      }
+    },
+    "base_forced_label": {
+      "accuracy": 0.36,
+      "macro_recall": 0.3571,
+      "per_class_recall": {
+        "yes": 0.2143,
+        "no": 0.8571,
+        "maybe": 0.0
+      }
+    },
+    "day13_prior_corrected": {
+      "accuracy": 0.38,
+      "macro_recall": 0.381,
+      "per_class_recall": {
+        "yes": 0.2143,
+        "no": 0.9286,
+        "maybe": 0.0
+      }
+    }
+  },
+  "positive": false
+}
