@@ -1,0 +1,81 @@
+{
+  "dataset": "PubMedQA ori_pqal.json",
+  "source": "https://raw.githubusercontent.com/pubmedqa/pubmedqa/master/data/ori_pqal.json",
+  "licence": "MIT",
+  "total_records_parsed": 1000,
+  "raw_records_in_file": 1000,
+  "split_sizes": {
+    "train": 702,
+    "cal": 99,
+    "test": 99,
+    "val": 100
+  },
+  "label_distribution": {
+    "train": {
+      "no": 242,
+      "yes": 386,
+      "maybe": 74
+    },
+    "cal": {
+      "yes": 55,
+      "no": 34,
+      "maybe": 10
+    },
+    "test": {
+      "yes": 55,
+      "no": 34,
+      "maybe": 10
+    },
+    "val": {
+      "no": 28,
+      "maybe": 16,
+      "yes": 56
+    }
+  },
+  "exact_duplicate_questions": {
+    "distinct_questions": 1000,
+    "extra_duplicate_rows": 0,
+    "duplicate_groups": 0
+  },
+  "near_duplicates": {
+    "distinct_questions": 1000,
+    "pairs_seqmatcher_ge_0.9": 0,
+    "pairs_token_jaccard_ge_0.9": 0,
+    "examples": []
+  },
+  "split_overlap_exact": {
+    "train_vs_cal": {
+      "count": 0,
+      "examples": []
+    },
+    "train_vs_test": {
+      "count": 0,
+      "examples": []
+    },
+    "train_vs_val": {
+      "count": 0,
+      "examples": []
+    },
+    "cal_vs_test": {
+      "count": 0,
+      "examples": []
+    },
+    "cal_vs_val": {
+      "count": 0,
+      "examples": []
+    },
+    "test_vs_val": {
+      "count": 0,
+      "examples": []
+    }
+  },
+  "split_overlap_near": {
+    "train_vs_cal": 0,
+    "train_vs_test": 0,
+    "train_vs_val": 0,
+    "cal_vs_test": 0,
+    "cal_vs_val": 0,
+    "test_vs_val": 0
+  },
+  "inflation_note": "If test questions also appear in train/cal, the model can memorise them and inflate macro recall. Counts above are the exact overlaps found."
+}
