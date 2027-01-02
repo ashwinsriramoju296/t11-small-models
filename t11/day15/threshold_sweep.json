@@ -1,1 +1,59 @@
-SEE_READ_RESULT
+{
+  "experiment": "full threshold sweep for maybe band on calibration fold",
+  "primary": "day14",
+  "day14": {
+    "run": "day14",
+    "cal_n": 99,
+    "test_n": 99,
+    "table": [
+      {"tau":0.0,"cal_accuracy":0.5253,"cal_macro_recall":0.452,"cal_maybe_recall":0.2,"tau_range":[0.0,0.33]},
+      {"tau":0.34,"cal_accuracy":0.5253,"cal_macro_recall":0.4793,"cal_maybe_recall":0.3},
+      {"tau":0.35,"cal_accuracy":0.3838,"cal_macro_recall":0.3683,"cal_maybe_recall":0.3},
+      {"tau":0.36,"cal_accuracy":0.2525,"cal_macro_recall":0.2868,"cal_maybe_recall":0.4},
+      {"tau":0.37,"cal_accuracy":0.1717,"cal_macro_recall":0.2667,"cal_maybe_recall":0.6},
+      {"tau":0.38,"cal_accuracy":0.1414,"cal_macro_recall":0.3303,"cal_maybe_recall":0.9},
+      {"tau":0.39,"cal_accuracy":0.1111,"cal_macro_recall":0.3121,"cal_maybe_recall":0.9},
+      {"tau":0.4,"cal_accuracy":0.1212,"cal_macro_recall":0.3455,"cal_maybe_recall":1.0},
+      {"tau":0.41,"cal_accuracy":0.1111,"cal_macro_recall":0.3394,"cal_maybe_recall":1.0,"tau_range":[0.41,0.42]},
+      {"tau":0.43,"cal_accuracy":0.101,"cal_macro_recall":0.3333,"cal_maybe_recall":1.0,"tau_range":[0.43,1.0]}
+    ],
+    "best_tau":0.34,
+    "test_at_best_tau":{"accuracy":0.4747,"macro_recall":0.4774,"maybe_recall":0.5}
+  },
+  "day16": {
+    "run":"day16","cal_n":99,"test_n":99,
+    "table":[
+      {"tau":0.0,"cal_accuracy":0.404,"cal_macro_recall":0.2836,"cal_maybe_recall":0.0,"tau_range":[0.0,0.42]},
+      {"tau":0.43,"cal_accuracy":0.4141,"cal_macro_recall":0.3169,"cal_maybe_recall":0.1,"tau_range":[0.43,0.52]},
+      {"tau":0.53,"cal_accuracy":0.404,"cal_macro_recall":0.3381,"cal_maybe_recall":0.2,"tau_range":[0.53,0.54]},
+      {"tau":0.55,"cal_accuracy":0.404,"cal_macro_recall":0.3654,"cal_maybe_recall":0.3,"tau_range":[0.55,0.56]},
+      {"tau":0.57,"cal_accuracy":0.3939,"cal_macro_recall":0.3556,"cal_maybe_recall":0.3},
+      {"tau":0.58,"cal_accuracy":0.3737,"cal_macro_recall":0.3435,"cal_maybe_recall":0.3,"tau_range":[0.58,0.61]},
+      {"tau":0.62,"cal_accuracy":0.3636,"cal_macro_recall":0.3374,"cal_maybe_recall":0.3},
+      {"tau":0.63,"cal_accuracy":0.3535,"cal_macro_recall":0.3314,"cal_maybe_recall":0.3,"tau_range":[0.63,0.67]},
+      {"tau":0.68,"cal_accuracy":0.3535,"cal_macro_recall":0.3586,"cal_maybe_recall":0.4,"tau_range":[0.68,0.7]},
+      {"tau":0.71,"cal_accuracy":0.3333,"cal_macro_recall":0.3465,"cal_maybe_recall":0.4,"tau_range":[0.71,0.72]},
+      {"tau":0.73,"cal_accuracy":0.3434,"cal_macro_recall":0.3799,"cal_maybe_recall":0.5,"tau_range":[0.73,0.74]},
+      {"tau":0.75,"cal_accuracy":0.3131,"cal_macro_recall":0.3542,"cal_maybe_recall":0.5,"tau_range":[0.75,0.77]},
+      {"tau":0.78,"cal_accuracy":0.303,"cal_macro_recall":0.3444,"cal_maybe_recall":0.5,"tau_range":[0.78,0.79]},
+      {"tau":0.8,"cal_accuracy":0.2929,"cal_macro_recall":0.3383,"cal_maybe_recall":0.5},
+      {"tau":0.81,"cal_accuracy":0.2626,"cal_macro_recall":0.3164,"cal_maybe_recall":0.5},
+      {"tau":0.82,"cal_accuracy":0.2525,"cal_macro_recall":0.3103,"cal_maybe_recall":0.5},
+      {"tau":0.83,"cal_accuracy":0.2222,"cal_macro_recall":0.2847,"cal_maybe_recall":0.5,"tau_range":[0.83,0.85]},
+      {"tau":0.86,"cal_accuracy":0.2323,"cal_macro_recall":0.318,"cal_maybe_recall":0.6,"tau_range":[0.86,0.88]},
+      {"tau":0.89,"cal_accuracy":0.2323,"cal_macro_recall":0.3415,"cal_maybe_recall":0.7},
+      {"tau":0.9,"cal_accuracy":0.2222,"cal_macro_recall":0.3317,"cal_maybe_recall":0.7,"tau_range":[0.9,0.91]},
+      {"tau":0.92,"cal_accuracy":0.2121,"cal_macro_recall":0.3257,"cal_maybe_recall":0.7},
+      {"tau":0.93,"cal_accuracy":0.202,"cal_macro_recall":0.3196,"cal_maybe_recall":0.7},
+      {"tau":0.94,"cal_accuracy":0.1818,"cal_macro_recall":0.3075,"cal_maybe_recall":0.7,"tau_range":[0.94,0.95]},
+      {"tau":0.96,"cal_accuracy":0.1616,"cal_macro_recall":0.2916,"cal_maybe_recall":0.7},
+      {"tau":0.97,"cal_accuracy":0.1111,"cal_macro_recall":0.2613,"cal_maybe_recall":0.7},
+      {"tau":0.98,"cal_accuracy":0.1212,"cal_macro_recall":0.2947,"cal_maybe_recall":0.8},
+      {"tau":0.99,"cal_accuracy":0.101,"cal_macro_recall":0.3061,"cal_maybe_recall":0.9},
+      {"tau":1.0,"cal_accuracy":0.101,"cal_macro_recall":0.3333,"cal_maybe_recall":1.0}
+    ],
+    "best_tau":0.73,
+    "test_at_best_tau":{"accuracy":0.4141,"macro_recall":0.4025,"maybe_recall":0.4}
+  },
+  "recommendation":{"tau":0.34,"basis":"calibration fold only (99 rows), PYTHONHASHSEED=42","reason":"Full sweep over tau in [0.00,1.00] on the 99-row cal fold. Macro recall peaks at tau 0.34 with 0.4793 (maybe recall 0.3, accuracy 0.5253). tau 0.00 gives 0.452 (maybe 0.2); tau 0.35 drops to 0.3683. So 0.34 is the cal-macro maximum and also lifts maybe recall above the 0.2 plateau. On test, tau 0.34 gives macro recall 0.4774 and maybe recall 0.5. Recommend tau 0.34."}
+}
