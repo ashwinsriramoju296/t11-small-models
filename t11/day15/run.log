@@ -1,0 +1,44 @@
+=== T11 D15 RUN LOG (catch-up, 2027-01-01) ===
+
+## Environment
+Python 3.12.3 (venv at /workspace/chats/18bf981207e61a362e0893d5/.venv).
+torch 2.16.0+cpu, numpy 2.6.0. CPU only, no GPU.
+PYTHONHASHSEED=42 used for day 14 reproducibility (eval_day14.py uses sets
+in vocab building; seed 42 reproduces the reported 0.42 / 0.3631).
+
+## Files built
+eval_harness.py, leakage_audit.py, threshold_sweep.py
+preds_day13_val.json, preds_day14_val.json, preds_day14_cal.json,
+preds_day14_test.json, preds_day16_val.json, preds_day16_cal.json,
+preds_day16_test.json
+harness_day13_val.json, harness_day14_val.json, harness_day16_val.json
+leakage_audit.json, threshold_sweep.json
+
+## Harness runs
+day13 val: acc 0.38, bal 0.381, macro 0.381, maybe 0.0, latency saved 1914.38/2131.59
+day14 val: acc 0.42, bal 0.3631, macro 0.3631, maybe 0.125, latency 0.22/0.33 ms
+day16 val: acc 0.41, bal 0.3542, macro 0.3542, maybe 0.0625, latency 0.08/0.11 ms
+
+## Leakage audit
+Dataset PubMedQA ori_pqal.json, 1000 records, MIT licence.
+Distinct questions 1000. Exact duplicates 0. Near-duplicates (>=0.9) 0.
+Split overlap exact: 0 for all pairs. Near-overlap: 0 for all pairs.
+Splits: train 702, cal 99, test 99, val 100. No leakage.
+
+## Threshold sweep
+Day 14: best tau 0.34 (cal macro 0.4793, maybe 0.3, acc 0.5253).
+        test at 0.34: macro 0.4774, maybe 0.5.
+Day 16: best tau 0.73 (cal macro 0.3799, maybe 0.3, acc ...).
+        test at 0.73: macro 0.4025, maybe 0.4.
+
+## Blocked / skipped
+- Linear: free issue limit. Logged once, not retried.
+- Docker daemon absent: skipped.
+- No hosting credential: skipped.
+- Hugging Face read-only: skipped (no write token).
+- LinkedIn image attach 403: skipped.
+- Discord read-only: skipped.
+- Reddit trusted member: skipped.
+- 1.7B Unsloth fine-tune: blocked (no GPU, no HF write token, no Unsloth). Logged once.
+- day 13 model re-run: not re-run (predictions recovered from saved eval_day13.json;
+  latency from saved run.log aggregate). Model not cached locally.
