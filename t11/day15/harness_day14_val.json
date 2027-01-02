@@ -1,0 +1,59 @@
+{
+  "run": "day14",
+  "split": "val",
+  "labels": [
+    "yes",
+    "no",
+    "maybe"
+  ],
+  "metrics": {
+    "n": 100,
+    "accuracy": 0.42,
+    "balanced_accuracy": 0.3631,
+    "macro_recall": 0.3631,
+    "macro_precision": 0.3568,
+    "per_class_precision": {
+      "yes": 0.5909,
+      "no": 0.3684,
+      "maybe": 0.1111
+    },
+    "per_class_recall": {
+      "yes": 0.4643,
+      "no": 0.5,
+      "maybe": 0.125
+    },
+    "confusion_matrix": {
+      "labels": [
+        "yes",
+        "no",
+        "maybe"
+      ],
+      "matrix": [
+        [
+          26,
+          18,
+          12
+        ],
+        [
+          10,
+          14,
+          4
+        ],
+        [
+          8,
+          6,
+          2
+        ]
+      ]
+    },
+    "always_yes_base_rate": 0.56,
+    "always_yes_accuracy": 0.56,
+    "latency_ms_per_row": {
+      "mean": 0.2029,
+      "p95": 0.3037,
+      "min": 0.0701,
+      "max": 0.3482,
+      "n": 100
+    }
+  }
+}
