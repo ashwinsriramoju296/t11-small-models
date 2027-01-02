@@ -1,0 +1,72 @@
+{
+  "day": 16,
+  "date": "2027-01-02",
+  "owner": "Ashwin Sriramoju",
+  "approach": "small neural classifier from scratch (torch CPU): embedding + mean pool + hidden 128 + 3-class head, class-weighted CE, calibrated maybe band on held-out fold",
+  "dataset": "PubMedQA ori_pqal.json (1000 records), MIT licence, source https://raw.githubusercontent.com/pubmedqa/pubmedqa/master/data/ori_pqal.json",
+  "splits": {
+    "train": 702,
+    "cal_fold": 99,
+    "val": 100,
+    "test": 99
+  },
+  "seed": "20261223 then 20261228 stratified (same as day14)",
+  "model": {
+    "params": 1041155,
+    "vocab_size": 8002,
+    "embed_dim": 128,
+    "hidden": 128,
+    "max_len": 256
+  },
+  "epochs": 20,
+  "loss_curve": {
+    "first_epoch": {
+      "epoch": 1,
+      "train_loss": 1.09943,
+      "val_loss": 1.114006
+    },
+    "last_epoch": {
+      "epoch": 20,
+      "train_loss": 0.043593,
+      "val_loss": 3.110566
+    }
+  },
+  "chosen_tau": 0.55,
+  "val_banded": {
+    "accuracy": 0.41,
+    "macro_recall": 0.3542,
+    "per_class_recall": {
+      "yes": 0.4286,
+      "no": 0.5714,
+      "maybe": 0.0625
+    }
+  },
+  "val_argmax": {
+    "accuracy": 0.47,
+    "macro_recall": 0.381,
+    "per_class_recall": {
+      "yes": 0.5357,
+      "no": 0.6071,
+      "maybe": 0.0
+    }
+  },
+  "test_banded": {
+    "accuracy": 0.4949,
+    "macro_recall": 0.4114,
+    "per_class_recall": {
+      "yes": 0.5636,
+      "no": 0.4706,
+      "maybe": 0.2
+    }
+  },
+  "model_size_mb": 4.1299,
+  "train_time_s": 5.011,
+  "cpu": {
+    "model_name": "x86_64",
+    "logical_cores": 2,
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "gpu": "none",
+    "torch": "2.16.0+cpu"
+  }
+}
