@@ -1,0 +1,147 @@
+=== T11 D16 TRAIN ===
+epoch 01 train_loss=1.099430 val_loss=1.114006
+epoch 02 train_loss=1.084427 val_loss=1.112011
+epoch 03 train_loss=1.071500 val_loss=1.137544
+epoch 04 train_loss=1.048659 val_loss=1.137373
+epoch 05 train_loss=1.012650 val_loss=1.170846
+epoch 06 train_loss=0.958366 val_loss=1.170489
+epoch 07 train_loss=0.879147 val_loss=1.281605
+epoch 08 train_loss=0.757620 val_loss=1.332017
+epoch 09 train_loss=0.644003 val_loss=1.515884
+epoch 10 train_loss=0.523784 val_loss=1.571285
+epoch 11 train_loss=0.414971 val_loss=1.759380
+epoch 12 train_loss=0.325380 val_loss=2.016046
+epoch 13 train_loss=0.249062 val_loss=2.088663
+epoch 14 train_loss=0.192170 val_loss=2.453618
+epoch 15 train_loss=0.153048 val_loss=2.441774
+epoch 16 train_loss=0.112063 val_loss=2.598253
+epoch 17 train_loss=0.084554 val_loss=2.757031
+epoch 18 train_loss=0.072366 val_loss=2.863252
+epoch 19 train_loss=0.056603 val_loss=2.953755
+epoch 20 train_loss=0.043593 val_loss=3.110566
+{
+  "day": 16,
+  "date": "2027-01-02",
+  "owner": "Ashwin Sriramoju",
+  "approach": "small neural classifier from scratch (torch CPU): embedding + mean pool + hidden 128 + 3-class head, class-weighted CE, calibrated maybe band on held-out fold",
+  "dataset": "PubMedQA ori_pqal.json (1000 records), MIT licence, source https://raw.githubusercontent.com/pubmedqa/pubmedqa/master/data/ori_pqal.json",
+  "splits": {
+    "train": 702,
+    "cal_fold": 99,
+    "val": 100,
+    "test": 99
+  },
+  "seed": "20261223 then 20261228 stratified (same as day14)",
+  "model": {
+    "params": 1041155,
+    "vocab_size": 8002,
+    "embed_dim": 128,
+    "hidden": 128,
+    "max_len": 256
+  },
+  "epochs": 20,
+  "loss_curve": {
+    "first_epoch": {
+      "epoch": 1,
+      "train_loss": 1.09943,
+      "val_loss": 1.114006
+    },
+    "last_epoch": {
+      "epoch": 20,
+      "train_loss": 0.043593,
+      "val_loss": 3.110566
+    }
+  },
+  "chosen_tau": 0.55,
+  "val_banded": {
+    "accuracy": 0.41,
+    "macro_recall": 0.3542,
+    "per_class_recall": {
+      "yes": 0.4286,
+      "no": 0.5714,
+      "maybe": 0.0625
+    }
+  },
+  "val_argmax": {
+    "accuracy": 0.47,
+    "macro_recall": 0.381,
+    "per_class_recall": {
+      "yes": 0.5357,
+      "no": 0.6071,
+      "maybe": 0.0
+    }
+  },
+  "test_banded": {
+    "accuracy": 0.4949,
+    "macro_recall": 0.4114,
+    "per_class_recall": {
+      "yes": 0.5636,
+      "no": 0.4706,
+      "maybe": 0.2
+    }
+  },
+  "model_size_mb": 4.1299,
+  "train_time_s": 5.011,
+  "cpu": {
+    "model_name": "x86_64",
+    "logical_cores": 2,
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "gpu": "none",
+    "torch": "2.16.0+cpu"
+  }
+}
+
+=== T11 D16 EVAL ===
+{
+  "day": 16,
+  "date": "2027-01-02",
+  "tau": 0.55,
+  "val": {
+    "banded": {
+      "accuracy": 0.41,
+      "macro_recall": 0.3542,
+      "per_class_recall": {
+        "yes": 0.4286,
+        "no": 0.5714,
+        "maybe": 0.0625
+      }
+    },
+    "argmax": {
+      "accuracy": 0.47,
+      "macro_recall": 0.381,
+      "per_class_recall": {
+        "yes": 0.5357,
+        "no": 0.6071,
+        "maybe": 0.0
+      }
+    },
+    "n": 100
+  },
+  "test": {
+    "banded": {
+      "accuracy": 0.4949,
+      "macro_recall": 0.4114,
+      "per_class_recall": {
+        "yes": 0.5636,
+        "no": 0.4706,
+        "maybe": 0.2
+      }
+    },
+    "n": 99
+  },
+  "latency_ms_per_row": {
+    "mean": 0.072,
+    "p95": 0.085,
+    "min": 0.064,
+    "max": 0.134
+  },
+  "model_size_mb": 4.1299,
+  "cpu": {
+    "logical_cores": 2,
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "gpu": "none",
+    "torch": "2.16.0+cpu"
+  }
+}
